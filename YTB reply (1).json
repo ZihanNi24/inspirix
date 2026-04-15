@@ -1,0 +1,534 @@
+{
+  "name": "YTB reply",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1gc4nBi219unwKmh6Vz8SgAdzAasQ8X8nXxXEsJe9OgQ",
+          "mode": "list",
+          "cachedResultName": "YTB reply",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gc4nBi219unwKmh6Vz8SgAdzAasQ8X8nXxXEsJe9OgQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Monitor_List",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gc4nBi219unwKmh6Vz8SgAdzAasQ8X8nXxXEsJe9OgQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "2708e39c-9ec3-482b-9183-16a789aed00c",
+      "name": "读取频道列表",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.1,
+      "position": [
+        384,
+        -160
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fyLnsGuDOrnxSSJy",
+          "name": "Google Sheets account"
+        }
+      },
+      "notes": "这里需要连接你的 Google 账号，并选择你的 Monitor_List 表格"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "3cace20c-959c-4c8f-9823-ee09a32d3c35",
+      "name": "排队处理(1次1个)",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        608,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api.supadata.ai/v1/youtube/channel/videos",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "id",
+              "value": "RickAstleyVEVO"
+            },
+            {
+              "name": "limit",
+              "value": "50"
+            },
+            {
+              "name": "type",
+              "value": "all"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "sd_d9132dde1b26e02145141c3fb298c064"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "id",
+              "value": "={{ $json.Channel_Link }}"
+            },
+            {
+              "name": "limit",
+              "value": "5"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a35ce006-3ddd-4883-9031-8ac312b8e9ab",
+      "name": "Supadata-查视频",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        832,
+        -160
+      ],
+      "notes": "在 Header Auth 里填 Key，或者直接改这里的 Value"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "videoIds",
+        "options": {}
+      },
+      "id": "b917a3d0-2c25-452a-9315-611239883e05",
+      "name": "拆分视频列表",
+      "type": "n8n-nodes-base.itemLists",
+      "typeVersion": 3,
+      "position": [
+        1040,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1gc4nBi219unwKmh6Vz8SgAdzAasQ8X8nXxXEsJe9OgQ",
+          "mode": "list",
+          "cachedResultName": "YTB reply",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gc4nBi219unwKmh6Vz8SgAdzAasQ8X8nXxXEsJe9OgQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 341799669,
+          "mode": "list",
+          "cachedResultName": "Process_Log ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gc4nBi219unwKmh6Vz8SgAdzAasQ8X8nXxXEsJe9OgQ/edit#gid=341799669"
+        },
+        "options": {}
+      },
+      "id": "5cef5978-d08f-44af-97c5-2d74a0ee165b",
+      "name": "读取已完成记录",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.1,
+      "position": [
+        1040,
+        64
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fyLnsGuDOrnxSSJy",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "videoIds",
+              "field2": "Video_ID"
+            }
+          ]
+        },
+        "joinMode": "keepNonMatches",
+        "options": {}
+      },
+      "id": "48fda65e-dffa-4f82-b6cc-982061e81de4",
+      "name": "过滤去重",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2.1,
+      "position": [
+        1216,
+        -128
+      ],
+      "notes": "自动剔除 Log 表里已有的视频"
+    },
+    {
+      "parameters": {
+        "url": "https://api.supadata.ai/v1/transcript",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "https://youtu.be/dQw4w9WgXcQ"
+            },
+            {
+              "name": "text",
+              "value": "true"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "sd_d9132dde1b26e02145141c3fb298c064"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8e31f2a3-76c2-4449-9fa6-7cceae9904c5",
+      "name": "Supadata-查字幕",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        1376,
+        -240
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "video",
+        "operation": "__CUSTOM_API_CALL__"
+      },
+      "id": "d603c719-4d19-4f8a-9ec6-0eb7c754aa4c",
+      "name": "YouTube-发评论",
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [
+        2192,
+        -64
+      ],
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "3IEBDRxuYMN7seky",
+          "name": "YouTube account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1gc4nBi219unwKmh6Vz8SgAdzAasQ8X8nXxXEsJe9OgQ",
+          "mode": "list",
+          "cachedResultName": "YTB reply",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gc4nBi219unwKmh6Vz8SgAdzAasQ8X8nXxXEsJe9OgQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 341799669,
+          "mode": "list",
+          "cachedResultName": "Process_Log ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gc4nBi219unwKmh6Vz8SgAdzAasQ8X8nXxXEsJe9OgQ/edit#gid=341799669"
+        },
+        "options": {}
+      },
+      "id": "dff0be52-e0d9-4bc4-a74f-df2fb5a356e3",
+      "name": "记入账本",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.1,
+      "position": [
+        2400,
+        -64
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fyLnsGuDOrnxSSJy",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 5
+            }
+          ]
+        }
+      },
+      "id": "c9835799-cb5f-4747-96dc-fb311f393c03",
+      "name": "每4小时触发",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        160,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-pro",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-pro"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "根据前面的摘要，按照以下模板写回复，第一句可以进行灵活改变拉近距离，但是切记不能瞎编乱造，仔细核对你的内容，标记时间戳，不可以出现中文\"Great outline! For those wondering specifically HOW he plans to 'Fix the Fed', here is the 3-point strategy mentioned at 25:10:\n1. [具体措施 A]\n2. [具体措施 B]\n3. [具体措施 C]\nSummarized via @BrieflyVideo. 🇺🇸\""
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        1664,
+        -64
+      ],
+      "id": "e54e70af-0235-4f2a-83f1-05025af06ed9",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Z1srrPvVAyKx4ncF",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "44474465-9116-4ddc-af10-5cc975d899bd",
+      "name": "排队处理(1次1个)1",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1232,
+        -400
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 3,
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1584,
+        -240
+      ],
+      "id": "16da11e2-fc30-40a1-8e91-363c7406c132",
+      "name": "Wait",
+      "webhookId": "59636651-61df-496a-8079-eb22b80186c9"
+    },
+    {
+      "parameters": {
+        "amount": 15,
+        "unit": "minutes"
+      },
+      "id": "de359f83-9bfe-4f51-867b-ed8edb3d1ffb",
+      "name": "防封等待(15min)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1,
+      "position": [
+        1968,
+        -64
+      ],
+      "webhookId": "3f0e335a-01fc-424d-87a3-fd8db4a6bc24"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "读取频道列表": {
+      "main": [
+        [
+          {
+            "node": "排队处理(1次1个)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "排队处理(1次1个)": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Supadata-查视频",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supadata-查视频": {
+      "main": [
+        [
+          {
+            "node": "拆分视频列表",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "拆分视频列表": {
+      "main": [
+        [
+          {
+            "node": "过滤去重",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "读取已完成记录": {
+      "main": [
+        [
+          {
+            "node": "过滤去重",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "过滤去重": {
+      "main": [
+        [
+          {
+            "node": "排队处理(1次1个)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "YouTube-发评论": {
+      "main": [
+        [
+          {
+            "node": "记入账本",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "记入账本": {
+      "main": [
+        [
+          {
+            "node": "排队处理(1次1个)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "每4小时触发": {
+      "main": [
+        [
+          {
+            "node": "读取频道列表",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supadata-查字幕": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "防封等待(15min)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "排队处理(1次1个)1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Supadata-查字幕",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "防封等待(15min)": {
+      "main": [
+        [
+          {
+            "node": "YouTube-发评论",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "a410cc50-1ab6-4647-ad23-49a0b44918f6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0ea82328de4194545202d8a9edff9bbbf7ffbc0e7a13ade1ee60c142244215b8"
+  },
+  "id": "ryLHOvoevB3Gdrr7ZNBNW",
+  "tags": []
+}
