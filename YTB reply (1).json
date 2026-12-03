@@ -5,17 +5,17 @@
       "parameters": {
         "documentId": {
           "__rl": true,
-          "value": "1gc4nBi219unwKmh6Vz8SgAdzAasQ8X8nXxXEsJe9OgQ",
+          "value": "YOUR_GOOGLE_SHEET_ID",
           "mode": "list",
           "cachedResultName": "YTB reply",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gc4nBi219unwKmh6Vz8SgAdzAasQ8X8nXxXEsJe9OgQ/edit?usp=drivesdk"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
         },
         "sheetName": {
           "__rl": true,
           "value": "gid=0",
           "mode": "list",
           "cachedResultName": "Monitor_List",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gc4nBi219unwKmh6Vz8SgAdzAasQ8X8nXxXEsJe9OgQ/edit#gid=0"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=0"
         },
         "options": {}
       },
@@ -73,7 +73,7 @@
           "parameters": [
             {
               "name": "x-api-key",
-              "value": "sd_d9132dde1b26e02145141c3fb298c064"
+              "value": "YOUR_SUPADATA_API_KEY"
             }
           ]
         },
@@ -120,17 +120,17 @@
       "parameters": {
         "documentId": {
           "__rl": true,
-          "value": "1gc4nBi219unwKmh6Vz8SgAdzAasQ8X8nXxXEsJe9OgQ",
+          "value": "YOUR_GOOGLE_SHEET_ID",
           "mode": "list",
           "cachedResultName": "YTB reply",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gc4nBi219unwKmh6Vz8SgAdzAasQ8X8nXxXEsJe9OgQ/edit?usp=drivesdk"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
         },
         "sheetName": {
           "__rl": true,
           "value": 341799669,
           "mode": "list",
           "cachedResultName": "Process_Log ",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gc4nBi219unwKmh6Vz8SgAdzAasQ8X8nXxXEsJe9OgQ/edit#gid=341799669"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=341799669"
         },
         "options": {}
       },
@@ -194,7 +194,7 @@
           "parameters": [
             {
               "name": "x-api-key",
-              "value": "sd_d9132dde1b26e02145141c3fb298c064"
+              "value": "YOUR_SUPADATA_API_KEY"
             }
           ]
         },
@@ -233,17 +233,17 @@
       "parameters": {
         "documentId": {
           "__rl": true,
-          "value": "1gc4nBi219unwKmh6Vz8SgAdzAasQ8X8nXxXEsJe9OgQ",
+          "value": "YOUR_GOOGLE_SHEET_ID",
           "mode": "list",
           "cachedResultName": "YTB reply",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gc4nBi219unwKmh6Vz8SgAdzAasQ8X8nXxXEsJe9OgQ/edit?usp=drivesdk"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
         },
         "sheetName": {
           "__rl": true,
           "value": 341799669,
           "mode": "list",
           "cachedResultName": "Process_Log ",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gc4nBi219unwKmh6Vz8SgAdzAasQ8X8nXxXEsJe9OgQ/edit#gid=341799669"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=341799669"
         },
         "options": {}
       },
